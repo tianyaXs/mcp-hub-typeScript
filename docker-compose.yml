@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5175:5175"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./src/public:/app/src/public
+      - ./.env:/app/.env
+    restart: unless-stopped 

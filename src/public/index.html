@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIOS DEMO - Final</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container new-layout" id="main-container">
+
+        <aside class="sidebar" id="left-sidebar">
+            <div class="sidebar-content-wrapper">
+                <div class="sidebar-header">
+                    <h1>AIOS DEMO</h1>
+                    <p>Manage and configure your MCP instances</p>
+                </div>
+                <nav class="sidebar-menu">
+                    <div class="menu-item active" id="add-server-btn-sidebar" title="Add New Server">
+                        <span class="menu-item-text">+ Add Server</span>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <div id="theme-switcher">
+                        <div class="theme-dot" data-theme="dark" title="Dark Theme"></div>
+                        <div class="theme-dot" data-theme="light" title="Light Theme"></div>
+                        <div class="theme-dot" data-theme="blue" title="Deep Blue Theme"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content-chat" id="main-content">
+            <header class="chat-header">
+                <div class="chat-title">Agent Chat</div>
+                <button class="btn-icon" id="clear-chat-btn" title="Clear Conversation">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+                        <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5ZM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1h-.995a.59.59 0 0 0-.01 0H11Zm1.958 1-.846 10.58a1 1 0 0 1-.997.92H4.885a1 1 0 0 1-.997-.92L3.042 3.5h9.916Zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.528ZM8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Zm3.5 0a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Z"/>
+                    </svg>
+                </button>
+            </header>
+            <div class="chat-content" id="chat-messages">
+                <div class="star-field">
+                    <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div>
+                    <div class="star s4"></div><div class="star s5"></div><div class="star s6"></div>
+                    <div class="star s7"></div><div class="star s8"></div>
+                    <div class="star s9"></div><div class="star s10"></div><div class="star s11"></div>
+                    <div class="star s12"></div><div class="star s13"></div><div class="star s14"></div>
+                    <div class="star s15"></div><div class="star s16"></div>
+                </div>
+                <div id="initial-state-wrapper">
+                    <div class="dynamic-avatar" id="dynamic-avatar">
+                        <div class="avatar-bg"></div>
+                        <div class="avatar-node core"></div>
+                        <div class="avatar-orbit"><div class="avatar-node satellite"></div></div>
+                        <div class="avatar-orbit"><div class="avatar-node satellite"></div></div>
+                        <div class="avatar-orbit"><div class="avatar-node satellite"></div></div>
+                        <div class="avatar-orbit"><div class="avatar-node satellite"></div></div>
+                    </div>
+                    <div class="chat-placeholder" id="chat-placeholder">
+                        <p>Agent is ready</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <form id="chat-form">
+                    <textarea id="chat-input" class="chat-input" placeholder="Say something or search..." rows="1"></textarea>
+                    <button type="submit" class="chat-submit-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send-fill" viewBox="0 0 16 16">
+                            <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215L14.13 2.576Z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+        
+        <aside class="sidebar-right" id="right-sidebar">
+            <div class="sidebar-content-wrapper">
+                <div class="resizer" id="drag-handle"></div>
+                <header class="header">
+                    <div class="header-title">Server Management</div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="add-server-header-btn" title="Add New Server">+</button>
+                        <button class="btn btn-tertiary" id="refresh-btn" title="Refresh List">⟳</button>
+                    </div>
+                </header>
+                <div class="sidebar-right-content">
+                    <section class="server-section">
+                        <div class="table-meta">
+                            <span class="online-indicator"></span><span id="server-count">...</span> online
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="table-container">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>URL</th>
+                                        <th>Tools</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="server-list-body"></tbody>
+                            </table>
+                            <div class="empty-state" id="server-list-empty">
+                                <div class="empty-state-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M14 10a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h12zM2 9.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 0-1h-11a.5.5 0 0 0-.5.5zM14 6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12zM2 5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 0-1h-11a.5.5 0 0 0-.5.5zM14 2a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h12zM2 1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 0-1h-11a.5.5 0 0 0-.5.5z"/>
+                                    </svg>
+                                </div>
+                                <p>No servers registered</p>
+                                <span>Click '+' to add a new server.</span>
+                            </div>
+                        </div>
+                    </section>
+                     <div class="tools-section">
+                        <h3 id="all-tools-title">Available Tools</h3>
+                        <div class="checkbox-grid" id="tools-grid"></div>
+                     </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="add-server-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h2 class="modal-title">Add New MCP Service</h2>
+            <form id="add-server-form">
+                <div class="form-group">
+                    <label for="serviceName">Service Name</label>
+                    <input type="text" id="serviceName" name="serviceName" required>
+                </div>
+                <div class="form-group">
+                    <label for="baseUrlString">Base URL</label>
+                    <input type="url" id="baseUrlString" name="baseUrlString" placeholder="e.g., http://localhost:8080" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Register Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+             <button class="close-modal-btn">&times;</button>
+            <h2 class="modal-title">Confirmation</h2>
+            <p id="confirm-modal-text"></p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.5/dist/purify.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
